@@ -187,32 +187,22 @@ footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--mut); font-siz
   background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.28), #000 66%);
 }
 
-.fluid-block-text {
-  font-family: "Arial Black", "Impact", "SF Pro Display", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  font-size: clamp(3.2rem, 11vw, 7.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-  text-transform: uppercase;
-  color: #030408;
-  -webkit-text-stroke: 3.5px #38bdf8;
-  background: linear-gradient(110deg, #0ea5e9 0%, #6366f1 50%, #9333ea 100%);
-  -webkit-background-clip: text;
-  text-shadow:
-    0 4px 0 #0284c7,
-    0 8px 0 #4f46e5,
-    0 12px 0 #6b21a8,
-    0 24px 55px rgba(139, 92, 246, 0.75);
-  transform: scale(1.55) translateY(60px);
+.coming-soon-img {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  mix-blend-mode: screen;
+  display: block;
+  transform: scale(1.45) translateY(50px);
   opacity: 0;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
-.coming-soon-stage.landed .fluid-block-text {
+.coming-soon-stage.landed .coming-soon-img {
   transform: scale(1) translateY(0);
   opacity: 1;
 }
+
 
 .coming-soon-stage.landed {
   animation: impact-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
