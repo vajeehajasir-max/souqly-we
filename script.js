@@ -45,7 +45,7 @@ if (disc) {
   }, { threshold: 0.35 }).observe(disc);
 }
 
-// 5. Roller Coaster Finale: Glitch -> Slow Climb -> Hanging Crest -> 300vh Freefall -> G-Force Slam
+// 5. High-Speed Roller Coaster Finale: Glitch -> Snap Climb -> 320ms Breath-Hold -> 380vh Freefall Slam
 let finaleStarted = false;
 const finaleStage = document.getElementById('finaleStage');
 const glitchLogo = document.getElementById('glitchLogo');
@@ -69,44 +69,42 @@ function animateScroll(targetY, duration, easingFn, onComplete) {
   requestAnimationFrame(step);
 }
 
-// Slow climb easing (decelerates right at the top edge)
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-// True roller coaster gravity curve (accelerates hard into freefall, then catches at bottom)
-const coasterDropEase = (t) => {
-  return t < 0.65
-    ? 2.2 * t * t * t
-    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// Breathtaking freefall curve: tips over the edge, then accelerates furiously into the slam
+const freefallCurve = (t) => {
+  return t < 0.78
+    ? 1.55 * Math.pow(t, 3.6)
+    : 1 - Math.pow(1 - t, 2.2) * 0.25;
 };
 
 function runRollerCoasterFinale() {
   if (finaleStarted || !finaleStage || !glitchLogo || !comingSoonStage) return;
   finaleStarted = true;
 
-  // Phase 1: Center the stage and trigger the RGB glitch
   const stageTop = finaleStage.getBoundingClientRect().top + window.scrollY;
-  animateScroll(stageTop, 450, easeOutCubic, () => {
+  animateScroll(stageTop, 320, easeOutCubic, () => {
+    // 1. Sharp RGB glitch burst
     glitchLogo.classList.add('glitch-active');
 
-    // Swap to Souqly FLUID mid-glitch
     setTimeout(() => {
       glitchLogo.src = 'IMG_1167.jpeg';
-    }, 300);
+    }, 240);
 
-    // Phase 2: Slow, tense roller-coaster climb upward (-85px) + logo crest pull-back
+    // 2. Fast crest climb (-110px upward pull)
     setTimeout(() => {
       glitchLogo.classList.remove('glitch-active');
       glitchLogo.classList.add('coaster-crest');
-      animateScroll(window.scrollY - 85, 1150, easeOutCubic);
-    }, 800);
+      animateScroll(window.scrollY - 110, 750, easeOutCubic);
+    }, 620);
 
-    // Phase 3: Brief terrifying hang at the peak (550ms dead stop), then 300vh freefall drop!
+    // 3. Razor-sharp 320ms breath-hold at the peak, then 950ms 380vh freefall slam!
     setTimeout(() => {
       const landingY = comingSoonStage.getBoundingClientRect().top + window.scrollY;
-      animateScroll(landingY, 1650, coasterDropEase, () => {
+      animateScroll(landingY, 950, freefallCurve, () => {
         comingSoonStage.classList.add('landed');
       });
-    }, 2500);
+    }, 1700);
   });
 }
 
