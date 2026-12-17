@@ -5,285 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Souqly — Reimagining Classifieds in the UAE</title>
   <link rel="icon" type="image/jpeg" href="IMG_1168.jpeg" />
-  <style>
-    :root {
-      --bg: #000000;
-      --card: #0a0b12;
-      --border: rgba(99, 102, 241, 0.28);
-      --blue: #0ea5e9;
-      --purple: #7c3aed;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2.5rem 1.25rem;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    .glow-orb {
-      position: fixed;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%);
-      top: -160px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 780px;
-      width: 100%;
-      text-align: center;
-      margin: auto 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.1);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 1.5rem;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--blue);
-      box-shadow: 0 0 10px var(--blue);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    .logo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-    }
-
-    .hero-logo {
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      display: block;
-      mix-blend-mode: screen;
-      user-select: none;
-    }
-
-    .logo-switcher {
-      display: inline-flex;
-      gap: 0.5rem;
-      background: #0d0f18;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 0.3rem;
-      border-radius: 999px;
-      margin-bottom: 1.75rem;
-    }
-
-    .logo-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .logo-btn.active {
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      color: #fff;
-    }
-
-    .tagline {
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-      color: var(--muted);
-      max-width: 580px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .story-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.75rem;
-      text-align: left;
-      margin-bottom: 1.75rem;
-    }
-
-    .story-card h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 0.65rem;
-    }
-
-    .story-card p {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .story-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .feature {
-      background: var(--card);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 14px;
-      padding: 1.25rem;
-      text-align: left;
-    }
-
-    .feature .price {
-      font-size: 1.3rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--blue), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.25rem;
-    }
-
-    .feature h3 {
-      font-size: 0.98rem;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-    }
-
-    .feature p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      padding-top: 1.5rem;
-    }
-
-    footer span {
-      color: var(--text);
-      font-weight: 600;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="glow-orb"></div>
-
-  <main>
-    <div class="status-pill">
-      <span class="dot"></span>
-      In Development &bull; Dubai, UAE
+  <nav>
+    <a href="#top"><img src="IMG_1168.jpeg" alt="Souqly" /></a>
+    <div class="nav-links">
+      <a href="#pricing">5 AED Pricing</a>
+      <a href="#spotlight">Spotlight</a>
+      <a href="#wheel">Saturday Wheel</a>
+      <a href="#story">Solo Vision</a>
+      <a href="#fluid" class="nav-pill">Souqly Fluid</a>
     </div>
+  </nav>
 
-    <div class="logo-wrapper">
-      <img id="brandLogo" class="hero-logo" src="IMG_1167.jpeg" alt="Souqly Fluid Logo" />
+  <section id="top" class="hero">
+    <div class="orb"></div>
+    <div class="chip reveal"><span class="dot"></span>In Development &bull; Dubai, UAE</div>
+    <img src="IMG_1168.jpeg" alt="Souqly Logo" class="hero-logo reveal d1" />
+    <h1 class="reveal d1">Classifieds in the UAE.<br><span class="grad">Finally made fair.</span></h1>
+    <p class="reveal d2">No 80 AED listing traps. No cluttered feeds. Just flat 5 AED posts, live King-of-the-Hill Spotlight battles, and a global Saturday reward wheel.</p>
+    <div class="cue reveal d2"><span>Scroll to explore</span><div class="line"></div></div>
+  </section>
+
+  <section id="pricing">
+    <div class="reveal">
+      <span class="eye">Transparent Economy</span>
+      <h2 class="title">One price.<br>Zero guesswork.</h2>
+      <p class="sub">Traditional UAE platforms charge up to 80 AED just to list a used phone or sofa. Souqly replaces complicated category tiers with a single flat rate that blocks spam while keeping your profits yours.</p>
     </div>
-
-    <div class="logo-switcher">
-      <button class="logo-btn active" onclick="setLogo('fluid', this)">Souqly FLUID</button>
-      <button class="logo-btn" onclick="setLogo('standard', this)">Souqly Standard</button>
+    <div class="bento">
+      <div class="card reveal">
+        <span class="eye">Standard Listing</span>
+        <div class="stat">5 AED</div>
+        <h3>Post anything for 30 full days.</h3>
+        <p>Every standard post costs a flat 5 AED—eliminating fake accounts and dead spam listings.</p>
+      </div>
+      <div class="card reveal d1">
+        <span class="eye">Keep It Live</span>
+        <div class="stat">5 AED</div>
+        <h3>Simple monthly renewal.</h3>
+        <p>Need another 30 days? Renew your active listing with one tap for the exact same 5 AED.</p>
+      </div>
     </div>
+  </section>
 
-    <p class="tagline">
-      A modern, fair, and high-energy classifieds marketplace built for the UAE—without bloated listing fees.
-    </p>
-
-    <section class="story-card">
-      <h2>The One-Man Vision</h2>
-      <p>
-        <strong>Souqly</strong> started as a solo project in Dubai with one simple question: why does selling an everyday item online cost more than the item is worth?
-      </p>
-      <p>
-        Designed, architected, and engineered from scratch by a solo independent builder, Souqly replaces complicated fee tiers and cluttered feeds with flat, transparent pricing and competitive game-inspired visibility mechanics.
-      </p>
-    </section>
-
-    <section class="grid">
-      <div class="feature">
-        <div class="price">5 AED</div>
-        <h3>Flat Listing &amp; Renewal</h3>
-        <p>No dynamic price hikes. List any item for 30 days or renew for a flat 5 AED.</p>
+  <section id="spotlight">
+    <div class="reveal">
+      <span class="eye">King-of-the-Hill Visibility</span>
+      <h2 class="title">Snagged Spotlight.<br>Own the #1 spot.</h2>
+      <p class="sub">Take over the #1 position on the Souqly homepage and #1 in your category search—defended by a high-tension 3-hour shield.</p>
+    </div>
+    <div class="spot reveal d1">
+      <div class="spot-copy">
+        <h3>3 hours of untouchable dominance.</h3>
+        <p>Any seller with an active listing can snag Spotlight starting at <strong style="color:#fff">25 AED</strong>. Once you take the throne, a <strong style="color:var(--blue)">3-hour shield</strong> locks out rivals so your item stays #1 guaranteed.</p>
+        <p>Each snag increases your personal snagging price by <strong style="color:#fff">+5 AED</strong>, resetting back to 25 AED every 14 days.</p>
+        <p style="color:#a78bfa;font-weight:600">Knocked off after your shield drops? You automatically receive 1 Free Listing Credit (5 AED value).</p>
       </div>
-
-      <div class="feature">
-        <div class="price">3-Hr Shield</div>
-        <h3>Snagged Spotlight</h3>
-        <p>Take over the #1 homepage and category spot with a live 3-hour shield—and earn a free credit if dethroned.</p>
+      <div class="shield">
+        <div class="sh-top">
+          <span class="sh-tag">&#9733; #1 SPOTLIGHT ACTIVE</span>
+          <span id="timer" class="sh-time">Shield: 02:59:48</span>
+        </div>
+        <h4 style="font-size:1.25rem;margin-bottom:.3rem">iPhone 16 Pro Max — 512GB</h4>
+        <p style="font-size:.85rem;color:var(--mut)">Pinned #1 on Homepage &bull; #1 in Mobile Phones</p>
+        <div class="snag-bar">
+          <div>
+            <span style="font-size:.75rem;color:var(--mut);display:block">Next Snag Starts At</span>
+            <strong style="font-size:1.1rem">25 AED</strong>
+          </div>
+          <span style="font-size:.76rem;color:#a78bfa;font-weight:600">+1 Free Credit if Dethroned</span>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="feature">
-        <div class="price">Every Saturday</div>
-        <h3>Global 6-Poster Wheel</h3>
-        <p>Six active sellers worldwide are chosen every Saturday to spin for a 7-day Spotlight, Fluid passes, and credits.</p>
+  <section id="wheel">
+    <div class="reveal">
+      <span class="eye">Every Saturday &bull; Worldwide</span>
+      <h2 class="title">Six active posters.<br>Seven proportional slices.</h2>
+      <p class="sub">Every Saturday, Souqly randomly selects 6 active posters worldwide to spin a live 7-slice reward wheel—where every slice is a real prize and slice width matches exact rarity.</p>
+    </div>
+    <div class="wheel-grid">
+      <div class="w-wrap reveal">
+        <div class="ptr"></div>
+        <div id="disc" class="disc"></div>
+        <p style="font-size:.8rem;color:var(--mut);margin-top:1rem;text-align:center">Smallest sliver = Grand Prize &bull; Zero empty slices</p>
       </div>
-    </section>
-  </main>
+      <div class="slices reveal d1">
+        <div class="s-row top"><span><strong>1. SPOTLIGHT</strong> (7 Days + 3-Hr Shield)</span><span class="s-deg">15&deg; &bull; 4.2%</span></div>
+        <div class="s-row"><span><strong>2. 3 Free Listing Credits</strong> (15 AED value)</span><span class="s-deg">25&deg; &bull; 6.9%</span></div>
+        <div class="s-row"><span><strong>3. Souqly Fluid</strong> (30-Day Pro Pass)</span><span class="s-deg">40&deg; &bull; 11.1%</span></div>
+        <div class="s-row"><span><strong>4. 2 Free Listing Credits</strong> (10 AED value)</span><span class="s-deg">55&deg; &bull; 15.3%</span></div>
+        <div class="s-row"><span><strong>5. Souqly Fluid</strong> (14-Day Pro Pass)</span><span class="s-deg">65&deg; &bull; 18.1%</span></div>
+        <div class="s-row"><span><strong>6. 1 Free Monthly Renewal</strong> (5 AED value)</span><span class="s-deg">75&deg; &bull; 20.8%</span></div>
+        <div class="s-row"><span><strong>7. 1 Free Listing Credit</strong> (5 AED value)</span><span class="s-deg">85&deg; &bull; 23.6%</span></div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    A one-man project by <span>Ilan Jasir Thayyath</span> &bull; Reserved for future launch.
-  </footer>
+  <section id="fluid" class="fluid-band">
+    <div class="fluid-in reveal">
+      <span class="eye">Pro Membership</span>
+      <img src="IMG_1167.jpeg" alt="Souqly Fluid Logo" class="fluid-logo" />
+      <div class="fluid-price">25 AED <span>/ month</span></div>
+      <div class="perks">
+        <div class="perk"><h4>2 Free Listing Credits</h4><p>Includes 2 free posts or monthly renewals every month (10 AED value).</p></div>
+        <div class="perk"><h4>5 AED Off Spotlight Snags</h4><p>Start every Spotlight takeover at 20 AED instead of 25 AED.</p></div>
+        <div class="perk"><h4>Priority Feed Placement</h4><p>Your listings rank directly beneath #1 Spotlight and above standard posts.</p></div>
+        <div class="perk"><h4>FLUID Badge &amp; 2x Draw</h4><p>Verified gradient badge plus 2x entry weight in Saturday's 6-poster draw.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    function setLogo(mode, btn) {
-      const img = document.getElementById('brandLogo');
-      document.querySelectorAll('.logo-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (mode === 'fluid') {
-        img.src = 'IMG_1167.jpeg';
-        img.alt = 'Souqly Fluid Logo';
-      } else {
-        img.src = 'IMG_1168.jpeg';
-        img.alt = 'Souqly Logo';
-      }
-    }
-  </script>
+  <section id="story">
+    <div class="story reveal">
+      <span class="eye">Behind the Build</span>
+      <h2 class="title">A one-man project.<br>Built from scratch in Dubai.</h2>
+      <p>Souqly was conceptualized, architected, and designed solo in Dubai with a clear goal: build a classifieds platform that respects everyday sellers instead of pricing them out.</p>
+      <p>Every mechanic—from the flat 5 AED listing economy to the 3-hour Snagged Spotlight shield and proportional Saturday wheel—was crafted independently as a blueprint for the next generation of online marketplaces.</p>
+      <div class="sig">
+        <div><strong style="color:#fff;display:block">Ilan Jasir Thayyath</strong>Creator &amp; Solo Architect &bull; Dubai, UAE</div>
+        <div><strong style="color:#fff;display:block">Blueprint &amp; Domain Reserved</strong>souqly-ae.vercel.app</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 Souqly &amp; Souqly Fluid. Designed and built by Ilan Jasir Thayyath.</footer>
+  <script src="script.js"></script>
 </body>
 </html>
