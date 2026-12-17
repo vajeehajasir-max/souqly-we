@@ -11,7 +11,6 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
@@ -75,7 +74,6 @@ section { max-width: 1060px; margin: 0 auto; padding: 7rem 1.5rem; }
 .stat { font-size: clamp(3.2rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(135deg, var(--blue), var(--purp)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0.85rem 0; }
 .card h3 { font-size: 1.55rem; margin-bottom: 0.5rem; }
 .card p { color: var(--mut); }
-
 .spot { background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.16), var(--card) 60%); border: 1px solid var(--glow); border-radius: 30px; padding: 2.5rem; margin-top: 3rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
 .spot-copy h3 { font-size: 1.65rem; margin-bottom: 0.8rem; }
 .spot-copy p { color: var(--mut); margin-bottom: 0.9rem; }
@@ -110,10 +108,6 @@ section { max-width: 1060px; margin: 0 auto; padding: 7rem 1.5rem; }
 .sig { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--bdr); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: var(--mut); font-size: 0.9rem; }
 footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--mut); font-size: 0.8rem; border-top: 1px solid var(--bdr); }
 
-@media (max-width: 820px) {
-  .spot, .wheel-grid { grid-template-columns: 1fr; }
-  .nav-links a:not(.nav-pill) { display: none; }
-}
 /* Post-Credits Glitch & Fluid Finale */
 .finale-stage {
   min-height: 100vh;
@@ -163,6 +157,7 @@ footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--mut); font-siz
 
 .coming-soon-stage {
   min-height: 100vh;
+  margin-top: 85vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,4 +206,9 @@ footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--mut); font-siz
 
 .coming-soon-stage.landed .finale-sub {
   opacity: 1;
+}
+
+@media (max-width: 820px) {
+  .spot, .wheel-grid { grid-template-columns: 1fr; }
+  .nav-links a:not(.nav-pill) { display: none; }
 }
