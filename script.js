@@ -45,11 +45,12 @@ if (disc) {
   }, { threshold: 0.35 }).observe(disc);
 }
 
-// 5. High-Speed Roller Coaster Finale: Glitch -> Snap Climb -> 320ms Breath-Hold -> 380vh Freefall Slam
+// 5. High-Speed Roller Coaster Finale (respects prefers-reduced-motion)
 let finaleStarted = false;
 const finaleStage = document.getElementById('finaleStage');
 const glitchLogo = document.getElementById('glitchLogo');
 const comingSoonStage = document.getElementById('comingSoonStage');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function animateScroll(targetY, duration, easingFn, onComplete) {
   const startY = window.scrollY;
@@ -71,7 +72,6 @@ function animateScroll(targetY, duration, easingFn, onComplete) {
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-// Breathtaking freefall curve: tips over the edge, then accelerates furiously into the slam
 const freefallCurve = (t) => {
   return t < 0.78
     ? 1.55 * Math.pow(t, 3.6)
@@ -82,23 +82,26 @@ function runRollerCoasterFinale() {
   if (finaleStarted || !finaleStage || !glitchLogo || !comingSoonStage) return;
   finaleStarted = true;
 
+  if (prefersReducedMotion) {
+    glitchLogo.src = 'IMG_1167.jpeg';
+    comingSoonStage.classList.add('landed');
+    return;
+  }
+
   const stageTop = finaleStage.getBoundingClientRect().top + window.scrollY;
   animateScroll(stageTop, 320, easeOutCubic, () => {
-    // 1. Sharp RGB glitch burst
     glitchLogo.classList.add('glitch-active');
 
     setTimeout(() => {
       glitchLogo.src = 'IMG_1167.jpeg';
     }, 240);
 
-    // 2. Fast crest climb (-110px upward pull)
     setTimeout(() => {
       glitchLogo.classList.remove('glitch-active');
       glitchLogo.classList.add('coaster-crest');
       animateScroll(window.scrollY - 110, 750, easeOutCubic);
     }, 620);
 
-    // 3. Razor-sharp 320ms breath-hold at the peak, then 950ms 380vh freefall slam!
     setTimeout(() => {
       const landingY = comingSoonStage.getBoundingClientRect().top + window.scrollY;
       animateScroll(landingY, 950, freefallCurve, () => {
